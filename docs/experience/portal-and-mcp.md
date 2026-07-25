@@ -69,12 +69,12 @@ Deploy runbook: [examples/portal/DEPLOY.md](../examples/portal/DEPLOY.md).
 
 ## Local iteration
 
-Prefer [local validation fast paths](local-validation-fast-paths.md) during feature work: contract checks and `--grep` Playwright subsets before the full light/dark browser matrix. Full `test:browser` matches CI but includes a production build, axe scans, and ~2× project execution.
+Prefer [local validation fast paths](local-validation-fast-paths.md) during feature work: contract checks and `--grep` Playwright subsets before the full light/dark browser matrix. Use `--grep "catalog walk"` for the full demo gate without the representative suite. Full `test:browser` matches CI but includes a production build, axe scans, catalog walk, and ~2× project execution.
 
 ## Validation evidence
 
 - Unit: sync-docs, catalog-index parser, registry-client, MCP tool payloads (package + catalog search/get).
-- Browser: 60/60 Playwright cases pass across light/dark routes, theme toggle, foundation and icon references, packages UI, agent MCP docs, registry API, MCP initialize, HTML conformance, and `/components` catalog demos.
+- Browser: representative `browser.spec.mjs` cases plus full-catalog `browser-catalog-walk.spec.mjs` (all `/components/{group}/{slug}` demos: smoke, axe WCAG AA, and primary interactions) pass across light/dark; also covers theme toggle, foundation and icon references, packages UI, agent MCP docs, registry API, MCP initialize, and HTML conformance.
 - CI: `.github/workflows/quality.yml` includes portal build, sync-docs check, catalog-export check, unit tests, and browser matrix.
 - Production identity observed outside-in on 2026-07-24: anonymous `https://agent.swqt.net/mcp/swui` identifies `swui` `1.0.0` with 10 resources and old Button payloads; npm packages remain `1.0.0`. `https://ui.swqt.net` returns the deployed Portal, but `/icons` has no Icons heading and `/agent` has no foundation-contract entry. This remains intentionally distinct from the local `1.1.0` candidate until a separately authorized publish/deploy. Local/preview gates do not substitute for a post-deploy retest.
 

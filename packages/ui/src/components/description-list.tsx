@@ -165,8 +165,10 @@ export function DescriptionItem({
 
   return (
     <div className={cn("min-w-0", spanClassName(span, columns), className)}>
-      <dt className={cn("text-sm text-muted-foreground", compact ? "leading-5" : "leading-6")}>{label}</dt>
-      {hint ? <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p> : null}
+      <dt className={cn("text-sm text-muted-foreground", compact ? "leading-5" : "leading-6")}>
+        {label}
+        {hint ? <span className="mt-0.5 block text-xs font-normal text-muted-foreground">{hint}</span> : null}
+      </dt>
       <dd className={cn("min-w-0 text-sm text-foreground", compact ? "mt-0.5 leading-5" : "mt-1 leading-6")}>
         {valueContent}
       </dd>

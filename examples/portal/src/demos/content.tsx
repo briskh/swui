@@ -943,7 +943,12 @@ error: missing token DEPLOY_TOKEN`}
           scrollRoot={scrollRoot}
           scrollOffset={12}
         />
-        <div ref={setScrollRoot} className="h-64 overflow-y-auto rounded-md border border-border bg-card">
+        <div
+          ref={setScrollRoot}
+          tabIndex={0}
+          aria-label="Table of contents demo content"
+          className="h-64 overflow-y-auto rounded-md border border-border bg-card"
+        >
           <div className="space-y-16 p-4 text-sm">
             <section id="toc-demo-overview" className="scroll-mt-3 space-y-2">
               <h4 className="font-medium">Overview</h4>

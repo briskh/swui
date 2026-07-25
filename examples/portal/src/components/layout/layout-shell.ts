@@ -8,7 +8,7 @@ export const shellWideMinClassName = "min-[821px]";
 export const shellTopBarHeightClassName = "h-12";
 
 export const shellChromeHeaderClassName =
-  "sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/75";
+  "sticky top-0 z-20 border-b border-border bg-background";
 
 export const shellHorizontalInsetClassName = "px-12 max-[820px]:px-6";
 

@@ -23,14 +23,14 @@ Light mode: warm olive/brown primary on warm paper. Dark: **modern cool-neutral 
 | `--popover` | `oklch(0.997 0.004 92)` | `oklch(0.21 0.014 265)` | Overlay surfaces |
 | `--popover-foreground` | `oklch(0.24 0.044 55)` | `oklch(0.93 0.01 265)` | Text on overlays |
 | `--muted` | `oklch(0.955 0.01 92)` | `oklch(0.18 0.012 265)` | Quiet surfaces |
-| `--muted-foreground` | `oklch(0.50 0.03 70)` | `oklch(0.62 0.018 265)` | Secondary text |
+| `--muted-foreground` | `oklch(0.46 0.03 70)` | `oklch(0.70 0.016 265)` | Secondary text |
 | `--primary` | `oklch(0.24 0.05 55)` | `oklch(0.76 0.11 68)` | Primary actions |
 | `--primary-foreground` | `oklch(0.99 0.012 95)` | `oklch(0.18 0.04 68)` | On primary |
 | `--secondary` | `oklch(0.935 0.012 92)` | `oklch(0.23 0.014 265)` | Secondary |
 | `--secondary-foreground` | `oklch(0.28 0.04 55)` | `oklch(0.78 0.015 265)` | On secondary |
 | `--accent` | `oklch(0.955 0.01 92)` | `oklch(0.22 0.025 72)` | Highlights |
 | `--accent-foreground` | `oklch(0.24 0.05 55)` | `oklch(0.88 0.08 72)` | On accent |
-| `--destructive` | `oklch(0.56 0.17 32)` | `oklch(0.62 0.17 25)` | Destructive button fill |
+| `--destructive` | `oklch(0.50 0.19 32)` | `oklch(0.72 0.16 25)` | Destructive button fill / alert text |
 | `--destructive-foreground` | `oklch(0.99 0.006 32)` | `oklch(0.14 0.02 25)` | On destructive |
 | `--border` | `oklch(0.915 0.012 92)` | `oklch(0.28 0.016 265)` | Borders |
 | `--input` | `oklch(0.915 0.012 92)` | `oklch(0.26 0.015 265)` | Inputs |
@@ -43,11 +43,11 @@ Light mode: warm olive/brown primary on warm paper. Dark: **modern cool-neutral 
 |-------|-------|------|---------|
 | `--status-ready` | `oklch(0.48 0.125 150)` | `oklch(0.72 0.14 155)` | Healthy |
 | `--status-loading` | `oklch(0.24 0.05 55)` | `oklch(0.76 0.11 68)` | In-flight |
-| `--status-error` | `oklch(0.56 0.17 32)` | `oklch(0.68 0.16 25)` | Failed (surface text/icons) |
+| `--status-error` | `oklch(0.50 0.19 32)` | `oklch(0.74 0.15 25)` | Failed (surface text/icons) |
 | `--passkey` | `var(--status-ready)` | `var(--status-ready)` | WebAuthn CTA (= status-ready) |
 | `--passkey-foreground` | `oklch(0.99 0.01 150)` | `oklch(0.14 0.04 155)` | Text on passkey |
 | `--metric-instrument` | `oklch(0.24 0.05 55)` | `oklch(0.76 0.11 68)` | Instrument emphasis |
-| `--metric-asset` | `oklch(0.50 0.03 70)` | `oklch(0.72 0.04 70)` | Asset emphasis |
+| `--metric-asset` | `oklch(0.46 0.03 70)` | `oklch(0.72 0.04 70)` | Asset emphasis |
 
 Use `@swqt/ui` `Button variant="passkey"` for passkey step-up and WebAuthn CTAs; do not reuse `primary` for those flows.
 
@@ -55,7 +55,7 @@ Use `@swqt/ui` `Button variant="passkey"` for passkey step-up and WebAuthn CTAs;
 
 | Token | eauth (`ui/src/index.css`) | swui | Reason |
 |-------|---------------------------|------|--------|
-| light `--destructive` / `--status-error` | `0.58` | `0.56` | AA on darker `--background` |
+| light `--destructive` / `--status-error` | `0.58` | `0.50` | AA on background, muted, and tinted alert surfaces |
 | dark `--accent-foreground` | `0.58 0.20 90` | `0.88 0.08 72` | Warm accent on elevated surface |
 | dark `--status-error` vs `--destructive` | same token | split | Error copy AA on background; button fill separate |
 

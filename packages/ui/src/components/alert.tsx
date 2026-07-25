@@ -6,9 +6,9 @@ const alertVariants = cva("grid gap-1 rounded-md border p-4 text-sm", {
   variants: {
     variant: {
       default: "border-border bg-card text-card-foreground",
-      success: "border-status-ready bg-muted text-status-ready",
-      warning: "border-status-error bg-muted text-status-error",
-      destructive: "border-destructive bg-muted text-destructive"
+      success: "border-status-ready/40 bg-card text-status-ready",
+      warning: "border-status-error/40 bg-card text-status-error",
+      destructive: "border-destructive/40 bg-card text-destructive"
     }
   },
   defaultVariants: {

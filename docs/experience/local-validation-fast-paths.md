@@ -18,10 +18,11 @@ Project-layer guidance for **fast iteration** vs **pre-commit / CI** validation.
 `examples/portal/playwright.config.mjs`:
 
 1. **Production build before tests** — `webServer` runs `bun run build && vite preview` unless an existing server on `:4176` is reused (`reuseExistingServer: !process.env.CI`).
-2. **Light + dark projects** — each spec runs twice (~42 executions for the current suite).
-3. **Axe WCAG scans** — foundation, convention, packages, agent, and components index pages call `@axe-core/playwright`; heavy pages (e.g. `/components` with full catalog) add seconds per run.
-4. **Sequential execution** — `fullyParallel: false`.
-5. **Slow cases** — packages registry UI and multi-route navigation tests often take multiple seconds each.
+2. **Light + dark projects** — each spec runs twice (representative suite + full catalog walk).
+3. **Axe WCAG scans** — foundation, convention, packages, agent, components index, and every catalog demo page call `@axe-core/playwright`.
+4. **Full catalog walk** — `browser-catalog-walk.spec.mjs` visits all `/components/{group}/{slug}` routes (smoke + axe + primary interactions).
+5. **Sequential execution** — `fullyParallel: false`.
+6. **Slow cases** — packages registry UI, multi-route navigation, and the catalog walk often dominate runtime.
 
 A hung or stale `:4176` process (dev `vite` vs preview build mismatch) can push a run toward **minutes**; stop conflicting servers before a full run.
 
@@ -36,14 +37,20 @@ bun run --filter '@swqt/portal-example' test:browser --grep "toc|convention|comp
 # Data-display primitives (SourceCode, Tty, Card)
 bun run --filter '@swqt/portal-example' test:browser --grep "source code|Card"
 
-# Single demo smoke
+# Single demo smoke (representative suite)
 bun run --filter '@swqt/portal-example' test:browser --grep "button demo"
+
+# Full catalog walk (all demo routes: smoke + axe + interactions)
+bun run --filter '@swqt/portal-example' test:browser --grep "catalog walk"
+
+# One catalog group during iteration
+bun run --filter '@swqt/portal-example' test:browser --grep "catalog walk: Overlay" --project light
 
 # One project only (halves matrix time)
 bun run --filter '@swqt/portal-example' test:browser --project light
 ```
 
-Prefer **`--grep`** aligned to the files you changed; add **`--project light`** when dark parity is not in scope.
+Prefer **`--grep`** aligned to the files you changed; add **`--project light`** when dark parity is not in scope. Use **`catalog walk`** when changing shared chrome, tokens, or many demos; keep the representative `browser.spec.mjs` cases for focused smoke.
 
 ## Typecheck pitfalls
 

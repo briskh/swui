@@ -2,7 +2,7 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: ".",
-  testMatch: "browser.spec.mjs",
+  testMatch: "browser*.spec.mjs",
   outputDir: ".browser-artifacts/test-results",
   fullyParallel: false,
   use: {
