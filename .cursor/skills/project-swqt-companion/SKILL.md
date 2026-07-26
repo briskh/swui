@@ -15,8 +15,8 @@ description: Project facts and validation handoff for this repository.
 - Package freshness: `bun run verify:packed-consumer` compares installed tarball Agent/docs bytes with `packages/*` SSOT and validates nested and hoisted consumers.
 - Host/bootstrap: `sw doctor --project .`; project MCP slots must contain stdio `sw mcp` plus the independent `swui` URL and no `SW_MCP_*` / `SW_SWS_*` env keys.
 - Public path: only `https://agent.swqt.net/mcp/swui` is the swui MCP endpoint; `/mcp` and `/mcp/sws` belong to SWS.
-- Local / source (2026-07-26): `@swqt/ui` and local swui MCP source are **1.2.1**; `@swqt/ui-tokens` is **1.2.0** (tech-blue light + inverted dark palette). Pre-publish gates: see [release-delta-1.2.1.md](../../docs/experience/release-delta-1.2.1.md).
-- npm registry: still `@swqt/ui@1.2.0` / `@swqt/ui-tokens@1.1.0` until authorized 1.2.1 / tokens 1.2.0 publish.
+- Local / source (2026-07-26): `@swqt/ui` and local swui MCP source are **1.2.1**; `@swqt/ui-tokens` is **1.2.0** (tech-blue light + inverted dark palette). See [release-delta-1.2.1.md](../../docs/experience/release-delta-1.2.1.md).
+- npm registry (2026-07-26 post-publish): `@swqt/ui@1.2.1` (`latest`); `@swqt/ui-tokens@1.2.0` (`latest`).
 - External production MCP/Portal: still on older deploy until separately authorized; npm freshness must not be inferred as production freshness.
 - Schema discovery: `sw schema list` / `sw schema show`; full schemas are opt-in.
 - Invocation path: local-cli; stateBoundary=local-project.

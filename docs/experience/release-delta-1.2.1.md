@@ -41,4 +41,8 @@ Coordinated palette release: `@swqt/ui-tokens@1.2.0` (theme overhaul) plus `@swq
 - `pack` + `check:npm-publish-audit`: **0 blocking**, 4 reviewed public service URL warnings
 - `verify:packed-consumer`: nested and workspace-hoisted each **34 passed / 6 declared skips**; shipped docs byte-match SSOT
 
-**Post-publish** — record `npm view` + GitHub Release / Actions after authorize.
+**Post-publish (2026-07-26)**
+
+- GitHub Release [`v1.2.1`](https://github.com/briskh/swui/releases/tag/v1.2.1) → Actions `publish-npm.yml` succeeded (`+ @swqt/ui-tokens@1.2.0`, `+ @swqt/ui@1.2.1`, provenance published)
+- Registry: `npm view @swqt/ui-tokens version` → **1.2.0**; `npm view @swqt/ui version` → **1.2.1**
+- Packages: https://www.npmjs.com/package/@swqt/ui-tokens · https://www.npmjs.com/package/@swqt/ui
