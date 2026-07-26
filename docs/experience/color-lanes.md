@@ -1,65 +1,58 @@
 # Color lanes (OKLCH)
 
-Dark-mode palette for `@swqt/ui-tokens`. Values in `packages/ui-tokens/src/tokens.css`.
+Shared light/dark palette for `@swqt/ui-tokens`. Values in `packages/ui-tokens/src/tokens.css`.
 
-## Dark theme concept — modern cool-neutral + warm brand
+## Theme concept — one scheme, L inverted
 
-Abandons monochrome CRT phosphor. Dark surfaces use a **cool slate hue (~265°)** with **elevation = lighter layers** (Material / shadcn pattern). Copy is high-contrast neutral white-gray. **Primary** keeps the warm olive-gold brand from light mode (H≈68°). **Passkey** aliases **status-ready** (green product lane).
+Light and dark share the same brand and product hues. Dark is the **lightness invert** of light (`L' ≈ 1 − L`), with chroma/hue held constant.
 
-Light mode is unchanged: warm paper + olive primary.
+| Mode | Surfaces | Copy | Brand |
+|------|----------|------|-------|
+| **Light** | Pure white + achromatic grays | Black / gray (no hue on foreground) | Tech blue H≈255° |
+| **Dark** | Near-black + achromatic grays | Soft white / gray | Same tech blue, L inverted |
 
-## Lanes (dark)
+**Passkey** aliases **status-ready** (green product lane) in both themes. TTY canvas stays a fixed dark terminal in every theme.
 
-| Lane | Role |
-|------|------|
-| **Surface** | Cool slate grays — background → popover elevation ladder |
-| **Copy** | Neutral foreground steps (foreground / secondary / muted) |
-| **Brand** | Warm primary + accent highlights |
-| **Product** | Passkey (= status-ready), status green/red, metric tints |
-
-## Surface elevation
-
-Higher L = more elevated (no shadow dependency).
-
-| Step | Token | oklch |
-|-----:|-------|-------|
-| 0 | `--background` | `0.14 0.012 265` |
-| 1 | `--muted` | `0.18 0.012 265` |
-| 2 | `--card` | `0.19 0.013 265` |
-| 3 | `--popover` | `0.21 0.014 265` |
-| 4 | `--secondary` | `0.23 0.014 265` |
-| — | `--input` | `0.26 0.015 265` |
-| — | `--border` | `0.28 0.016 265` |
-
-## Copy steps
+## Light foundations
 
 | Token | oklch |
 |-------|-------|
-| `--foreground` | `0.93 0.01 265` |
-| `--secondary-foreground` | `0.78 0.015 265` |
-| `--muted-foreground` | `0.62 0.018 265` |
+| `--background` / `--card` / `--popover` | `1 0 0` |
+| `--muted` | `0.965 0 0` |
+| `--secondary` / `--accent` | `0.96 0 0` |
+| `--border` / `--input` | `0.90 0 0` |
+| `--foreground` | `0 0 0` |
+| `--secondary-foreground` | `0.28 0 0` |
+| `--muted-foreground` | `0.46 0.03 70` |
+| `--primary` | `0.45 0.17 255` |
+| `--primary-foreground` | `0.99 0.01 255` |
+| `--accent-foreground` | `0.40 0.14 255` |
 
-## Brand + accent
+## Dark foundations (invert + AA floor)
+
+Solid fills and muted text use `L' ≈ 1 − L`, then floor L so pairs clear WCAG AA 4.5:1 on black (near-black on-fill text).
 
 | Token | oklch |
 |-------|-------|
-| `--primary` | `0.76 0.11 68` |
-| `--primary-foreground` | `0.18 0.04 68` |
-| `--accent` | `0.22 0.025 72` |
-| `--accent-foreground` | `0.88 0.08 72` |
+| `--background` / `--card` / `--popover` | `0.14 0 0` |
+| `--muted` | `0.18 0 0` |
+| `--secondary` / `--accent` | `0.16 0 0` |
+| `--border` / `--input` | `0.34 0 0` |
+| `--foreground` | `0.95 0 0` |
+| `--secondary-foreground` | `0.88 0 0` |
+| `--muted-foreground` | `0.68 0 0` |
+| `--primary` | `0.72 0.14 255` |
+| `--primary-foreground` | `0.05 0.01 255` |
+| `--accent-foreground` | `0.72 0.12 255` |
 
 ## Product semantics
 
-| Token | oklch | Notes |
-|-------|-------|-------|
-| `--status-ready` | `0.72 0.14 155` | Healthy; passkey alias source |
-| `--passkey` | `var(--status-ready)` | WebAuthn CTA |
-| `--passkey-foreground` | `0.14 0.04 155` | On passkey |
-| `--status-error` | `0.68 0.16 25` | Error text/icons on surfaces |
-| `--destructive` | `0.62 0.17 25` | Destructive button fill |
-| `--destructive-foreground` | `0.14 0.02 25` | On destructive button |
-
-`--status-error` is lighter than `--destructive` so error copy meets AA on `--background`; destructive button uses dark label on saturated fill.
+| Token | Light | Dark (invert + AA floor) |
+|-------|-------|-------------------|
+| `--status-ready` | `0.48 0.125 150` | `0.72 0.12 150` |
+| `--status-error` / `--destructive` | `0.50 0.19 32` | `0.72 0.16 32` |
+| `--passkey` | `var(--status-ready)` | `var(--status-ready)` |
+| `--passkey-foreground` | `0.99 0.01 150` | `0.05 0.01 150` |
 
 ## Aliases
 
@@ -74,12 +67,11 @@ Higher L = more elevated (no shadow dependency).
 ## Validation
 
 - `bun run check:design-contract`
-- Portal `/colors` in dark
+- Portal `/colors` in light and dark
 - `bun run --filter '@swqt/ui-consumer-example' test:browser`
 
 ## Tuning
 
-- **Surfaces too flat** → widen L gaps between elevation steps (+0.02–0.03)
-- **Primary too loud** → lower `--primary` C (0.11 → 0.09) or L (0.76 → 0.72)
-- **Borders invisible** → raise `--border` L or C slightly
-- **Muted text weak** → raise `--muted-foreground` L (0.62 → 0.65)
+- **Surfaces too flat in dark** → raise muted/secondary/border L together (keep achromatic ladder)
+- **Primary too loud** → lower `--primary` C in both themes together
+- **Muted text weak** → raise `--muted-foreground` L (dark uses neutral gray; stay achromatic)

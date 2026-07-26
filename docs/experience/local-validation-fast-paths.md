@@ -52,6 +52,8 @@ bun run --filter '@swqt/portal-example' test:browser --project light
 
 Prefer **`--grep`** aligned to the files you changed; add **`--project light`** when dark parity is not in scope. Use **`catalog walk`** when changing shared chrome, tokens, or many demos; keep the representative `browser.spec.mjs` cases for focused smoke.
 
+Full check-and-fix playbook (triage, fix policy, CI shape): [catalog-browser-walk.md](catalog-browser-walk.md).
+
 ## Typecheck pitfalls
 
 | Mistake | Fix |

@@ -69,7 +69,7 @@ Deploy runbook: [examples/portal/DEPLOY.md](../examples/portal/DEPLOY.md).
 
 ## Local iteration
 
-Prefer [local validation fast paths](local-validation-fast-paths.md) during feature work: contract checks and `--grep` Playwright subsets before the full light/dark browser matrix. Use `--grep "catalog walk"` for the full demo gate without the representative suite. Full `test:browser` matches CI but includes a production build, axe scans, catalog walk, and ~2× project execution.
+Prefer [local validation fast paths](local-validation-fast-paths.md) during feature work: contract checks and `--grep` Playwright subsets before the full light/dark browser matrix. Use `--grep "catalog walk"` for the full demo gate without the representative suite. Full `test:browser` matches CI but includes a production build, axe scans, catalog walk, and ~2× project execution. Agent playbook for walk → triage → root-cause fix: [catalog-browser-walk.md](catalog-browser-walk.md).
 
 ## Validation evidence
 

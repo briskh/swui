@@ -228,7 +228,7 @@ export function createSwuiMcpServer() {
     {
       name: "swui",
       title: "Skywalker UI MCP",
-      version: "1.2.0",
+      version: "1.2.1",
       websiteUrl: "https://ui.swqt.net"
     },
     {

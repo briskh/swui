@@ -63,30 +63,30 @@
   --space-section: 32px;
   --space-panel: 16px;
 
-  /* Brand + product semantics */
-  --primary: oklch(0.24 0.05 55);
-  --primary-foreground: oklch(0.99 0.012 95);
-  --accent: oklch(0.955 0.01 92);
-  --accent-foreground: oklch(0.24 0.05 55);
+  /* Brand + product semantics — light brand = tech blue (H≈255°) */
+  --primary: oklch(0.45 0.17 255);
+  --primary-foreground: oklch(0.99 0.01 255);
+  --accent: oklch(0.96 0 0);
+  --accent-foreground: oklch(0.40 0.14 255);
   --ring: var(--primary);
   --status-loading: var(--primary);
   --metric-instrument: var(--primary);
   --metric-asset: oklch(0.46 0.03 70);
 
-  /* Surfaces */
-  --background: oklch(0.965 0.008 92);
-  --foreground: oklch(0.24 0.044 55);
-  --card: oklch(0.997 0.004 92);
+  /* Surfaces — achromatic white/gray ladder (no hue on background) */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0 0 0);
+  --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
-  --popover: oklch(0.997 0.004 92);
+  --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
-  --secondary: oklch(0.935 0.012 92);
-  --secondary-foreground: oklch(0.28 0.04 55);
-  --muted: oklch(0.955 0.01 92);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: oklch(0.28 0 0);
+  --muted: oklch(0.965 0 0);
   /* Darkened vs prior 0.50 so muted text clears WCAG AA 4.5:1 on background/header surfaces. */
   --muted-foreground: oklch(0.46 0.03 70);
-  --border: oklch(0.915 0.012 92);
-  --input: oklch(0.915 0.012 92);
+  --border: oklch(0.90 0 0);
+  --input: oklch(0.90 0 0);
 
   /* Status */
   /* Darkened vs prior 0.56 so status/destructive text clears AA on muted and tinted alert surfaces. */
@@ -136,58 +136,56 @@
   color-scheme: dark;
 
   /*
-   * Dark palette — modern cool-neutral surfaces + warm brand accent
-   * (see docs/experience/color-lanes.md). Elevation = lighter surfaces;
-   * primary stays olive-gold; passkey aliases status-ready.
+   * Dark palette = light palette with L inverted (same C/H).
+   * Neutrals stay achromatic; brand stays tech blue (H≈255°).
+   * Solid fills are floored lighter so near-black foreground clears AA.
+   * See docs/experience/color-lanes.md.
    */
 
-  /* Brand + product semantics */
-  --primary: oklch(0.76 0.11 68);
-  --primary-foreground: oklch(0.18 0.04 68);
-  --accent: oklch(0.22 0.025 72);
-  --accent-foreground: oklch(0.88 0.08 72);
+  /* Brand + product semantics — inverted L from light (AA floor) */
+  --primary: oklch(0.72 0.14 255);
+  --primary-foreground: oklch(0.05 0.01 255);
+  --accent: oklch(0.16 0 0);
+  --accent-foreground: oklch(0.72 0.12 255);
   --ring: var(--primary);
   --status-loading: var(--primary);
   --metric-instrument: var(--primary);
-  --metric-asset: oklch(0.72 0.04 70);
+  --metric-asset: oklch(0.62 0.03 70);
 
-  /* Surfaces — cool slate elevation ladder */
-  --background: oklch(0.14 0.012 265);
-  --muted: oklch(0.18 0.012 265);
-  --card: oklch(0.19 0.013 265);
-  --popover: oklch(0.21 0.014 265);
-  --secondary: oklch(0.23 0.014 265);
-  --border: oklch(0.28 0.016 265);
-  --input: oklch(0.26 0.015 265);
-
-  /* Copy — cool-neutral, stepped lightness */
-  --foreground: oklch(0.93 0.01 265);
+  /* Surfaces — near-black canvas + soft white copy (not pure 0/1) */
+  --background: oklch(0.14 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.14 0 0);
   --card-foreground: var(--foreground);
+  --popover: oklch(0.14 0 0);
   --popover-foreground: var(--foreground);
-  --secondary-foreground: oklch(0.78 0.015 265);
-  /* Lightened vs prior 0.62 so muted nav/copy clears WCAG AA 4.5:1 on dark background. */
-  --muted-foreground: oklch(0.70 0.016 265);
+  /* Quiet surfaces: visible achromatic gray ladder (not near-black). */
+  --secondary: oklch(0.16 0 0);
+  --secondary-foreground: oklch(0.88 0 0);
+  --muted: oklch(0.18 0 0);
+  --muted-foreground: oklch(0.68 0 0);
+  --border: oklch(0.34 0 0);
+  --input: oklch(0.34 0 0);
 
-  /* Status */
-  --status-ready: oklch(0.72 0.14 155);
-  /* Lightened so status/destructive text clears AA on card and tinted alert surfaces. */
-  --status-error: oklch(0.74 0.15 25);
-  --destructive: oklch(0.72 0.16 25);
-  --destructive-foreground: oklch(0.14 0.02 25);
+  /* Status — inverted L from light (AA floor for text-on-black) */
+  --destructive: oklch(0.72 0.16 32);
+  --destructive-foreground: oklch(0.05 0.006 32);
+  --status-ready: oklch(0.72 0.12 150);
+  --status-error: oklch(0.72 0.16 32);
 
   /* Passkey — aliases status-ready */
   --passkey: var(--status-ready);
-  --passkey-foreground: oklch(0.14 0.04 155);
+  --passkey-foreground: oklch(0.05 0.01 150);
 
   --source-background: var(--card);
   --source-foreground: var(--card-foreground);
-  --source-keyword: oklch(0.72 0.12 210);
-  --source-string: oklch(0.72 0.14 155);
-  --source-comment: oklch(0.62 0.018 265);
-  --source-number: oklch(0.78 0.10 68);
-  --source-tag: oklch(0.74 0.11 210);
-  --source-attr: oklch(0.76 0.11 68);
-  --source-punctuation: oklch(0.70 0.015 265);
+  --source-keyword: oklch(0.72 0.10 210);
+  --source-string: oklch(0.72 0.12 150);
+  --source-comment: oklch(0.68 0 0);
+  --source-number: oklch(0.72 0.12 68);
+  --source-tag: oklch(0.72 0.10 210);
+  --source-attr: oklch(0.72 0.10 68);
+  --source-punctuation: oklch(0.68 0 0);
 }
 
 @layer base {
