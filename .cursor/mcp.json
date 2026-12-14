@@ -1,12 +1,5 @@
 {
   "mcpServers": {
-    "sw": {
-      "command": "sw",
-      "args": [
-        "mcp"
-      ],
-      "x-sw-managed": true
-    },
     "swui": {
       "url": "https://agent.swqt.net/mcp/swui"
     }
